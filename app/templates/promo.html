@@ -1,0 +1,96 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<div class="cards">
+  {% set s = funnel.stages %}
+  <div class="card"><div class="label">可觸達（名冊）</div><div class="value">{{ s[0].count }}</div></div>
+  <div class="card"><div class="label">已安裝（Device）</div><div class="value">{{ s[1].count }}</div></div>
+  <div class="card"><div class="label">登入（期間）</div><div class="value">{{ s[2].count }}</div></div>
+  <div class="card"><div class="label">有發訊息</div><div class="value">{{ s[3].count }}</div></div>
+  <div class="card"><div class="label">重度（≥{{ funnel.period.days >= 0 and funnel.stages[5].label.split('≥')[-1] or '' }}）</div><div class="value">{{ s[5].count }}</div></div>
+</div>
+
+<div class="section grid-2">
+  <div class="panel">
+    <h2>漏斗（{{ funnel.period.from }} ~ {{ funnel.period.to }}，{{ funnel.period.days }} 天）</h2>
+    <div class="funnel">
+      {% set top = s[0].count if s[0].count>0 else 1 %}
+      {% for stage in s %}
+        {% set w = (stage.count * 100 / top) | round(2) %}
+        <div class="funnel-row">
+          <div class="funnel-label">{{ stage.label }}</div>
+          <div class="funnel-bar">
+            <div class="funnel-fill" style="width: {{ w }}%"></div>
+          </div>
+          <div class="funnel-count">{{ stage.count }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="rates">
+      <h3 style="margin-top:16px">階段轉換率</h3>
+      <table class="table">
+        <thead><tr><th>從</th><th>到</th><th>轉換率</th></tr></thead>
+        <tbody>
+          {% for r in funnel.rates %}
+            <tr><td>{{ r.from }}</td><td>{{ r.to }}</td><td>{{ r.rate }}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <small class="muted">重度使用者門檻：{{ funnel.stages[5].label }}</small>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>各階段數量（條形圖）</h2>
+    <div class="canvas-wrap"><canvas id="hbars"></canvas></div>
+    <h2 style="margin-top:12px">工廠占比（有發訊息）</h2>
+    <div class="canvas-wrap"><canvas id="pieSenders"></canvas></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="panel">
+    <h2>工廠明細</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>廠別</th><th>可觸達</th><th>已安裝</th><th>登入</th><th>有發訊息</th><th>回訪(≥2日)</th><th>重度</th>
+          <th>安裝率</th><th>登入率</th><th>訊息率</th><th>重度率</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in funnel.by_factory %}
+          {% set pop = (r.population if r.population else 0) %}
+          {% set pct = lambda x, y: ( (x*100.0/(y if y>0 else 1)) | round(2) ) %}
+          <tr>
+            <td class="badge">{{ r.factory }}</td>
+            <td>{{ r.population }}</td>
+            <td>{{ r.installed }}</td>
+            <td>{{ r.active }}</td>
+            <td>{{ r.senders }}</td>
+            <td>{{ r.returning }}</td>
+            <td>{{ r.power }}</td>
+            <td>{{ pct(r.installed, r.population) }}%</td>
+            <td>{{ pct(r.active, r.installed) }}%</td>
+            <td>{{ pct(r.senders, r.active) }}%</td>
+            <td>{{ pct(r.power, r.senders) }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const funnel = {{ funnel | tojson }};
+  const labels = funnel.stages.map(s => s.label);
+  const values = funnel.stages.map(s => s.count);
+  hbarChart("hbars", labels, values, "人數");
+
+  // pie: 各廠別有發訊息占比
+  const fac = funnel.by_factory;
+  pieChart("pieSenders", fac.map(x=>x.factory), fac.map(x=>x.senders));
+</script>
+
+{% endblock %}

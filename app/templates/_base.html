@@ -1,0 +1,30 @@
+<!-- app/templates/_base.html -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ title or "APP 使用分析 Dashboard" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/static/css/app.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="header">
+    <h1>{{ title or "APP 使用分析 Dashboard" }}</h1>
+    <div class="nav">
+      <a href="/">總覽</a>
+      <a href="/trend">使用趨勢</a>
+      <a href="/weekly">週 / 月分析</a>
+      <a href="/factory">廠別分佈</a>
+      <a href="/promo">漏斗分析</a>
+      <a href="/screen">大屏</a>
+    </div>
+  </div>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

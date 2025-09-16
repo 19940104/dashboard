@@ -1,0 +1,72 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<!-- KPI 區 -->
+<div class="cards">
+  <div class="card"><div class="label">總使用者</div><div class="value">{{ kpis.total_users }}</div></div>
+  <div class="card"><div class="label">平均日活躍</div><div class="value">{{ kpis.avg_daily_active }}</div></div>
+  <div class="card"><div class="label">訊息總數</div><div class="value">{{ kpis.total_messages }}</div></div>
+  <div class="card"><div class="label">平均每日訊息</div><div class="value">{{ kpis.avg_daily_messages }}</div></div>
+  <div class="card"><div class="label">平均人均訊息</div><div class="value">{{ kpis.avg_messages_per_user }}</div></div>
+</div>
+<small class="muted">期間：{{ period.from }} ~ {{ period.to }}</small>
+
+<!-- 上排：左=趨勢、右=廠別占比 -->
+<div class="section grid-2">
+  <div class="panel">
+    <h2>使用趨勢（活躍 vs 訊息）</h2>
+    <div class="canvas-wrap"><canvas id="trendChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>廠別占比</h2>
+    <div class="canvas-wrap"><canvas id="factoryPie"></canvas></div>
+  </div>
+</div>
+
+<!-- 中排：左=部門 Top、右=部門占比 -->
+<div class="section grid-2">
+  <div class="panel">
+    <h2>部門登入人數 Top10</h2>
+    <div class="canvas-wrap"><canvas id="deptTopBar"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>部門占比（登入）</h2>
+    <div class="canvas-wrap"><canvas id="deptPie"></canvas></div>
+  </div>
+</div>
+
+<!-- 下排：漏斗 -->
+<div class="section">
+  <div class="panel">
+    <h2>漏斗分析</h2>
+    <div class="canvas-wrap"><canvas id="funnelBar"></canvas></div>
+  </div>
+</div>
+
+<script>
+  // 後端注入資料
+  const trend  = {{ trend | tojson }};
+  const factory= {{ factory | tojson }};
+  const dept   = {{ dept | tojson }};
+  const funnel = {{ funnel | tojson }};
+
+  // 趨勢（雙線）
+  lineChart('trendChart', trend.dates, [
+    { label: '活躍人數', data: trend.active },
+    { label: '訊息數', data: trend.messages }
+  ]);
+
+  // 廠別占比（Pie）
+  pieChart('factoryPie', factory.map(x => x.factory), factory.map(x => x.users));
+
+  // 部門 Top10（Bar）
+  barChart('deptTopBar', dept.bar.labels, [{ label: '登入人數', data: dept.bar.values }]);
+
+  // 部門占比（Pie）
+  pieChart('deptPie', dept.pie.labels, dept.pie.values);
+
+  // 漏斗（水平條）
+  hbarChart('funnelBar', funnel.stages.map(s => s.label), [{ label: '人數', data: funnel.stages.map(s => s.count) }]);
+</script>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+:root{
+  --bg:#0b0c10; --card:#15171c; --muted:#9aa0a6; --border:#28303a; --accent:#53b1fd;
+}
+*{ box-sizing: border-box; }
+body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:#e5e7eb;}
+.container{ max-width:1200px; margin:0 auto; padding:24px; }
+h1{ font-size:24px; margin:0 0 16px; }
+.cards{ display:grid; grid-template-columns: repeat(5,1fr); gap:12px; }
+.card{ background:var(--card); border:1px solid var(--border); padding:16px; border-radius:14px; }
+.card .label{ color:var(--muted); font-size:12px;}
+.card .value{ font-size:22px; font-weight:700; margin-top:6px;}
+
+.section{ margin-top:24px;}
+.section h2{ font-size:18px; margin:0 0 12px; color:#fff;}
+.panel{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px;}
+
+.table{ width:100%; border-collapse: collapse; }
+.table th,.table td{ border-bottom:1px solid var(--border); padding:8px 10px; text-align:left;}
+.table th{ color:#cbd5e1; font-weight:600; background:#171a20; }
+.badge{ display:inline-block; padding:2px 8px; border:1px solid var(--border); border-radius:999px; font-size:12px; color:#cbd5e1;}
+.grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+small.muted{ color:var(--muted);}
+.nav{ display:flex; gap:12px; margin:8px 0 16px; }
+.nav a{ color:#cbd5e1; text-decoration:none; padding:6px 10px; border:1px solid var(--border); border-radius:10px;}
+.nav a:hover{ border-color:var(--accent); }
+.canvas-wrap{ height:360px; }
+.footer{ color:var(--muted); margin-top:32px; font-size:12px;}
+
+.funnel{ display:flex; flex-direction:column; gap:8px; }
+.funnel-row{ display:grid; grid-template-columns: 180px 1fr 80px; align-items:center; gap:10px; }
+.funnel-label{ color:#cbd5e1; font-size:14px; }
+.funnel-bar{ background:#0f1218; border:1px solid var(--border); border-radius:999px; height:16px; overflow:hidden; }
+.funnel-fill{ height:100%; background:linear-gradient(90deg, #53b1fd, #7dd3fc); }
+.funnel-count{ text-align:right; font-weight:700; }
+.rates h3{ margin:0 0 8px; }

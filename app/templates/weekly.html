@@ -1,0 +1,16 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>每週彙整</h2>
+  <div class="canvas-wrap"><canvas id="w1"></canvas></div>
+  <div class="canvas-wrap" style="margin-top:12px"><canvas id="w2"></canvas></div>
+</div>
+<script>
+  const weekly = {{ weekly | tojson }};
+  const wLabels = weekly.map(x=>x.week);
+  const wAct = weekly.map(x=>x.active);
+  const wMsg = weekly.map(x=>x.messages);
+  barChart("w1", wLabels, wAct, "Avg Active");
+  barChart("w2", wLabels, wMsg, "Messages");
+</script>
+{% endblock %}

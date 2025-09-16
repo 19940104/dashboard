@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>使用趨勢（最近 30 天）</h2>
+  <div class="canvas-wrap"><canvas id="trendChart"></canvas></div>
+</div>
+<script>
+  const trend = {{ trend | tojson }};
+  lineChart("trendChart", trend.dates, trend.active, trend.messages, "Active", "Messages");
+</script>
+{% endblock %}

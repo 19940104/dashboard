@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>廠別分佈（使用者）</h2>
+  <div class="canvas-wrap"><canvas id="f1"></canvas></div>
+</div>
+<script>
+  const data = {{ factory | tojson }};
+  barChart("f1", data.map(x=>x.factory), data.map(x=>x.users), "Users");
+</script>
+{% endblock %}
